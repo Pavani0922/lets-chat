@@ -1,7 +1,11 @@
 import { initializeApp, cert } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
+import fs from "fs";
 
-import serviceAccountKey from "./serviceAccountKey.json" assert { type: "json" };
+// Read and parse the JSON file manually
+const serviceAccountKey = JSON.parse(
+  fs.readFileSync(new URL("./serviceAccountKey.json", import.meta.url))
+);
 
 const app = initializeApp({
   credential: cert(serviceAccountKey),
